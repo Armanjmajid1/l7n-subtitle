@@ -7,6 +7,7 @@ const bad=[];const ok=(n,v,x='')=>{console.log(v?'ok  ':'BAD ',n,x);if(!v)bad.pu
  fs.writeFileSync(path.join(D,'Dizi 1.srt'),'1\n00:00:01,000 --> 00:00:03,000\nسلاڤ هەڤال\n\n2\n00:00:04,000 --> 00:00:06,000\nئەز دێ چمە مال\n');
  const t0=Date.now(),A=await _electron.launch({executablePath:exe,args:['--user-data-dir='+path.join(D,'ud')],timeout:90000}),p=await A.firstWindow();p.on('pageerror',e=>console.log('PAGEERR',e.message));
  await p.waitForURL(/localhost/,{timeout:90000});ok('opens',true,Math.round((Date.now()-t0)/1000)+' s');await w(4000);await p.screenshot({path:'shots/1.png'});
+ await p.evaluate(()=>{if(typeof firstEnd==='function')firstEnd('web')});
  await p.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
  await p.evaluate(x=>openVideo(x),path.join(D,'Dizi 1.mp4'));await w(2500);await p.evaluate(x=>openSrt(x),path.join(D,'Dizi 1.srt'));await w(1500);
  ok('video and subtitle',await p.evaluate(()=>!!st.video&&subs.length===2));for(let i=0;i<300&&!await p.evaluate(()=>st.ready);i++)await w(300);
