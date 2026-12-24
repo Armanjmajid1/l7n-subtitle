@@ -6,11 +6,11 @@ on:
     branches: [main]
     paths: ['test/**']
   workflow_dispatch:
-    inputs: {tag: {description: Version, default: v24}}
+    inputs: {tag: {description: Version, default: v1}}
 permissions:
   contents: read
 env:
-  TAG: ${{ github.event.release.tag_name || inputs.tag || 'v24' }}
+  TAG: ${{ github.event.release.tag_name || inputs.tag || 'v1' }}
   GH_TOKEN: ${{ github.token }}
   GH_REPO: ${{ github.repository }}
 jobs:
