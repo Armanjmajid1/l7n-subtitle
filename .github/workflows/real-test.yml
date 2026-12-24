@@ -1,0 +1,44 @@
+name: Real computers
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs: {tag: {description: Version, default: v24}}
+permissions:
+  contents: read
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --silent playwright-core && gh release download "$TAG" -p '*_Setup_Public.exe' -D dl
+      - name: Install
+        shell: pwsh
+        run: |
+          $t=Get-Date; $p=Start-Process (Get-Item dl/*.exe).FullName -ArgumentList '/S' -Wait -PassThru; "install code $($p.ExitCode) in $([int]((Get-Date)-$t).TotalSeconds) s"
+      - run: D="$(cygpath "$LOCALAPPDATA")/Programs/L7N Subtitle"; ls "$D" | head -40; set -o pipefail; node test/real.js "$(cygpath -w "$D/L7N Subtitle.exe")" "$(cygpath -w "$D/resources")" 2>&1 | tee result.txt
+      - name: Remove
+        if: always()
+        shell: pwsh
+        run: |
+          $d="$env:LOCALAPPDATA\Programs\L7N Subtitle"; Start-Process "$d\Uninstall.exe" -ArgumentList '/S' -Wait; Start-Sleep 8; "program left: $(Test-Path "$d\L7N Subtitle.exe")"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: windows, path: "shots\nresult.txt"}
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --silent playwright-core && gh release download "$TAG" -p '*_Mac_Public.zip' -D dl && ditto -x -k dl/*.zip app && sw_vers && uname -m
+      - run: codesign --verify --deep --strict --verbose=2 "app/L7N Subtitle.app" 2>&1 | tail -5
+      - run: set -o pipefail; node test/real.js "$PWD/app/L7N Subtitle.app/Contents/MacOS/L7N Subtitle" "$PWD/app/L7N Subtitle.app/Contents/Resources" 2>&1 | tee result.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mac, path: "shots\nresult.txt"}
