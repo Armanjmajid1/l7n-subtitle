@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: npm i --no-save --silent playwright-core && gh release download "$TAG" -p '*_Mac_Public.zip' -D dl && ditto -x -k dl/*.zip app && sw_vers && uname -m
+      - run: npm i --no-save --silent playwright-core && gh release download "$TAG" -p '*_Mac_Public.*' -D dl && mkdir app && tar -xf dl/* -C app && sw_vers && uname -m
       - run: codesign --verify --deep --strict --verbose=2 "app/L7N Subtitle.app" 2>&1 | tail -5
       - run: set -o pipefail; node test/real.js "$PWD/app/L7N Subtitle.app/Contents/MacOS/L7N Subtitle" "$PWD/app/L7N Subtitle.app/Contents/Resources" 2>&1 | tee result.txt
       - if: always()

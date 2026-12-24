@@ -10,7 +10,7 @@ A program for making and translating Kurdish subtitles and putting them on a vid
 | | فایل · File |
 |---|---|
 | Windows 10 / 11 (64-bit) | `L7N_Subtitle_…_Setup_Public.exe` |
-| Mac (M1+, macOS 14+) | `L7N_Subtitle_…_Mac_Public.zip` |
+| Mac (M1+, macOS 14+) | `L7N_Subtitle_…_Mac_Public.tar.xz` |
 
 **بەرنامە هێشتا مۆرا Microsoft و Apple نینە**، لەوما جارا ئێکێ پەیامەک دهێت. بتنێ فایلێن ژ ڤی جهی داگرتی ڤەکە.
 The program is not signed by Microsoft or Apple yet, so the computer shows a warning the first time. Only open files downloaded from this page.
