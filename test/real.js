@@ -16,6 +16,6 @@ const bad=[];const ok=(n,v,x='')=>{console.log(v?'ok  ':'BAD ',n,x);if(!v)bad.pu
  console.log('     memory MB',Math.round(os.freemem()/1048576),'of',Math.round(os.totalmem()/1048576));
  const pid=A.process().pid,end=new Promise(r=>A.process().on('exit',()=>r(true)));A.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].close()).catch(()=>{});await w(1500);await p.evaluate(()=>{const b=document.querySelector('dialog[open] button[value="1"]');if(b)b.click()}).catch(()=>{});
  ok('closes',await Promise.race([end,w(20000).then(()=>false)]));
- const E=path.join(D,'eng');fs.mkdirSync(E);if(win)X('tar',['-xf',path.join(res,'studio','engine.zip'),'-C',E]);else X('unzip',['-q',path.join(res,'studio','engine.zip'),'-d',E]);
+ const E=path.join(D,'eng');fs.mkdirSync(E);if(win)X(path.join(process.env.SystemRoot,'System32','tar.exe'),['-xf',path.join(res,'studio','engine.zip'),'-C',E]);else X('unzip',['-q',path.join(res,'studio','engine.zip'),'-d',E]);
  const py=path.join(E,'rt',...(win?['python.exe']:['bin','python3.12']));let o='';try{o=X(py,['-I','-B','-X','utf8','-c','import numpy,ctranslate2,onnxruntime,tokenizers,anthropic,ssl;from faster_whisper import WhisperModel;print(ctranslate2.__version__,ctranslate2.get_supported_compute_types("cpu"))'],{encoding:'utf8',timeout:120000})}catch(e){o=String(e.stderr||e.message).slice(-600)}ok('voice engine',/int8/.test(o),o.trim());
  console.log(bad.length?'FAILED: '+bad.join(', '):'ALL OK');process.exit(bad.length?1:0)})().catch(e=>{console.log('FAIL',e.message.slice(0,900));process.exit(1)});

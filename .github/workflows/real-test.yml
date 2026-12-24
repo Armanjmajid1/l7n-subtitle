@@ -2,12 +2,15 @@ name: Real computers
 on:
   release:
     types: [published]
+  push:
+    branches: [main]
+    paths: ['test/**']
   workflow_dispatch:
     inputs: {tag: {description: Version, default: v24}}
 permissions:
   contents: read
 env:
-  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  TAG: ${{ github.event.release.tag_name || inputs.tag || 'v24' }}
   GH_TOKEN: ${{ github.token }}
   GH_REPO: ${{ github.repository }}
 jobs:
